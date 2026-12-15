@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="home">
 
   <!-- ================= HEADER ================= -->
   <header class="header">
@@ -44,24 +44,38 @@
   </header>
 
   <!-- ================= HERO ================= -->
-  <section class="hero">
-    <h1>Animal Drug<br />Stock &amp; Records<br />Management</h1>
-    <p>Know what is in stock, what was shipped and who received it</p>
+  <section class="hero hero-video">
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-hidden="true">
+      <source src="video/hero.webm" type="video/webm" />
+      <source src="video/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
 
-    <div class="hero-actions">
-      <a href="login.html" class="btn-dark">Open Dashboard</a>
-      <button class="btn-outline">Search Products</button>
+    <div class="hero-content">
+      <span class="hero-badge"><i></i>Live stock and shipment tracking</span>
+      <h1>Animal Drug<br />Stock &amp; Records<br />Management</h1>
+      <p>Know what is in stock, what was shipped and who received it</p>
+
+      <div class="hero-actions">
+        <a href="login.html" class="btn-dark">Open Dashboard</a>
+        <button class="btn-outline">Search Products</button>
+      </div>
     </div>
 
-    <div class="gallery">
+  </section>
+
+  <section class="hero-gallery">
+    <div class="gallery-track" tabindex="0" aria-label="Photo gallery, swipe left or right">
+    <div class="gallery-rail">
+    <div class="gallery slide" aria-label="Slide 1 of 2">
       <!-- Left image -->
       <div class="card card-left">
-        <img src="images/left.webp" alt="Team member checking drug stock on a shelf" />
+        <img draggable="false" src="images/left.webp" alt="Team member checking drug stock on a shelf" />
       </div>
 
       <!-- Main image -->
       <div class="card card-main">
-        <img src="images/main.webp" alt="Pharmacist reviewing stock on a tablet in an animal drug store" />
+        <img draggable="false" src="images/main.webp" alt="Pharmacist reviewing stock on a tablet in an animal drug store" />
         <div class="arc"></div>
 
         <div class="chip-manager">
@@ -107,14 +121,35 @@
 
       <!-- Right image -->
       <div class="card card-right">
-        <img src="images/right.webp" alt="Staff member carrying a box of drugs for shipment" />
+        <img draggable="false" src="images/right.webp" alt="Staff member carrying a box of drugs for shipment" />
         <div class="arc"></div>
       </div>
     </div>
+    <div class="gallery slide" aria-label="Slide 2 of 2">
+      <div class="card card-left">
+        <img src="images/step-1.webp" alt="Staff member checking stock on a tablet" draggable="false" />
+      </div>
+      <div class="card card-main">
+        <img src="images/feature.webp" alt="Scanning a drug package barcode at the counter" draggable="false" />
+        <div class="arc"></div>
+        <div class="chip-manager">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>
+          </span>
+          Shipment Records
+        </div>
+      </div>
+      <div class="card card-right">
+        <img src="images/step-2.webp" alt="Packing drugs into a box for shipment" draggable="false" />
+        <div class="arc"></div>
+      </div>
+    </div>
+    </div>
+    </div>
 
-    <div class="dots">
-      <span class="active"></span>
-      <span></span>
+    <div class="dots" role="tablist" aria-label="Gallery pages">
+      <button type="button" class="active" role="tab" aria-label="Show slide 1"></button>
+      <button type="button" role="tab" aria-label="Show slide 2"></button>
     </div>
   </section>
 
@@ -420,5 +455,70 @@
   </script>
 
 <script src="nav.js"></script>
+<script>
+  (function () {
+    var track = document.querySelector('.gallery-track');
+    if (!track) return;
+    var rail = track.querySelector('.gallery-rail');
+    var slides = rail.children, n = slides.length;
+    var dots = document.querySelectorAll('.dots button');
+    var i = 0, w = track.clientWidth;
+    var startX = 0, startY = 0, startT = 0, dx = 0, lastX = 0, lastT = 0, vel = 0;
+    var active = false, horizontal = false, moved = false;
+
+    function set(x, animate) {
+      rail.style.transition = animate ? 'transform .5s cubic-bezier(.22,.8,.26,1)' : 'none';
+      rail.style.transform = 'translate3d(' + x + 'px,0,0)';
+    }
+    function go(to) {
+      i = Math.max(0, Math.min(n - 1, to));
+      set(-i * w, true);
+      dots.forEach(function (d, k) { d.classList.toggle('active', k === i); d.setAttribute('aria-selected', k === i); });
+    }
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      active = true; horizontal = false; moved = false; dx = 0; vel = 0;
+      startX = lastX = e.clientX; startY = e.clientY; startT = lastT = performance.now();
+      w = track.clientWidth;
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!active) return;
+      var mx = e.clientX - startX, my = e.clientY - startY;
+      if (!horizontal) {
+        if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+        if (Math.abs(my) > Math.abs(mx)) { active = false; return; }
+        horizontal = true; moved = true;
+        track.setPointerCapture(e.pointerId);
+        track.classList.add('dragging');
+      }
+      var now = performance.now();
+      vel = (e.clientX - lastX) / Math.max(1, now - lastT);
+      lastX = e.clientX; lastT = now;
+      dx = mx;
+      var edge = (i === 0 && dx > 0) || (i === n - 1 && dx < 0);
+      set(-i * w + (edge ? dx * 0.3 : dx), false);
+    });
+    function end() {
+      if (!active) return;
+      active = false;
+      track.classList.remove('dragging');
+      if (!horizontal) return;
+      if (dx < -w * 0.1 || vel < -0.35) go(i + 1);
+      else if (dx > w * 0.1 || vel > 0.35) go(i - 1);
+      else go(i);
+    }
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    track.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') go(i + 1);
+      if (e.key === 'ArrowLeft') go(i - 1);
+    });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+    window.addEventListener('resize', function () { w = track.clientWidth; set(-i * w, false); });
+  })();
+</script>
+
+
 </body>
 </html>
