@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shipment Records | Royal Diadem</title>
+<meta name="description" content="Keep full details of every drug that leaves your branch, who received it and when it was sent." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="features.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Royal Diadem logo" />
+      Royal Diadem
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="stock-search.html">Stock Search</a>
+      <a href="shipment-records.html" class="active" aria-current="page">Shipment Records</a>
+      <a href="branch-reports.html">Branch Reports</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="login.html" class="pricing">Log in</a>
+      <a href="login.html" class="btn-dark">Open Dashboard</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="stock-search.html">Stock Search</a>
+      <a href="shipment-records.html" class="active" aria-current="page">Shipment Records</a>
+      <a href="branch-reports.html">Branch Reports</a>
+      <div class="mm-actions">
+        <a href="login.html" class="mm-login">Log in</a>
+        <a href="signup.html" class="mm-signup">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero wrap">
+      <span class="eyebrow">Shipment Records</span>
+      <h1>Every shipment, fully recorded</h1>
+      <p class="lead">Keep full details of every drug that leaves your branch, who received it and when it was sent.</p>
+      <div class="hero-actions">
+        <a href="login.html" class="btn-dark">Open Dashboard</a>
+        <a href="#" class="btn-outline">Contact Us</a>
+      </div>
+
+      <!-- Showcase: the box below is a built-in sample screen. Replace it with a real screenshot of the app any time. -->
+      <div class="showcase">
+        <div class="showcase-box">
+          <div class="mock">
+            <div class="m-head"><span class="mock-title">Shipment records</span><span class="tag blue">Sabo Branch</span></div>
+            <div class="m-table">
+              <div class="m-row th"><span>Drug</span><span>Quantity</span><span>Shipped to</span><span>Date</span><span>Status</span></div>
+              <div class="m-row"><b>Tylonor TABLET</b><span>20 P(cs)</span><span>Ibadan Branch</span><span>12 Dec</span><span class="tag">Delivered</span></div>
+              <div class="m-row"><b>Tylodox</b><span>6 P(cs)</span><span>Abeokuta Branch</span><span>11 Dec</span><span class="tag blue">In transit</span></div>
+              <div class="m-row"><b>Adaferon 100mls</b><span>12 units</span><span>Green Valley Farms</span><span>10 Dec</span><span class="tag">Delivered</span></div>
+              <div class="m-row"><b>Center Gentatylo</b><span>5 kg</span><span>Ibadan Branch</span><span>08 Dec</span><span class="tag">Delivered</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHAT YOU GET ================= -->
+    <section class="section wrap">
+      <h2>A complete trail for every drug</h2>
+      <p class="section-sub">No more guessing where stock went. Every shipment has its own record.</p>
+      <div class="points">
+        <div class="point">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16V8z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></svg></span>
+          <h3>What was sent</h3>
+          <p>The drug, the quantity and the unit are saved with every shipment.</p>
+        </div>
+        <div class="point">
+          <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/></svg></span>
+          <h3>Who received it</h3>
+          <p>Record the branch or customer each shipment went to.</p>
+        </div>
+        <div class="point">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4M12 7.5V12l3 2"/></svg></span>
+          <h3>A history you can search</h3>
+          <p>Look back at past shipments by drug, date or receiver whenever you need to.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section center wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Choose the drugs</h3>
+          <p>Pick the products and quantities you are sending out.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Say who gets them</h3>
+          <p>Select the branch or customer receiving the shipment.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>The record is saved</h3>
+          <p>Details of the shipment are kept and can be reviewed at any time.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MORE FEATURES ================= -->
+    <section class="section wrap">
+      <h2>More from Royal Diadem</h2>
+      <div class="related">
+        <a class="rel-card blue" href="stock-search.html">
+          <h3>Stock Search</h3>
+          <p>Find any drug by name and see its price and quantity in stock.</p>
+          <span class="more">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="rel-card lilac" href="branch-reports.html">
+          <h3>Branch Reports</h3>
+          <p>See stock and records for each branch, one branch at a time.</p>
+          <span class="more">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="wrap">
+      <div class="cta">
+        <h2>Keep a record of every shipment</h2>
+        <p>Open the dashboard and log your next shipment.</p>
+        <a href="login.html" class="btn-light">Open Dashboard</a>
+      </div>
+    </section>
+    <div class="page-end"></div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Royal Diadem logo" />
+        Royal Diadem
+      </a>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Branches</a>
+        </div>
+        <div class="footer-col">
+          <h4>Features</h4>
+          <a href="stock-search.html">Stock Search</a>
+          <a href="shipment-records.html">Shipment Records</a>
+          <a href="branch-reports.html">Branch Reports</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="tagline">Animal drug stock and shipment records.</p>
+      <p class="copyright">&copy; 2026 Royal Diadem Animal Consult. All rights reserved</p>
+    </div>
+  </footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

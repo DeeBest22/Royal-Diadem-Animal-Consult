@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Branch Reports | Royal Diadem</title>
+<meta name="description" content="Switch between branches and review the stock and records for each one, with the branch name always shown." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="features.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Royal Diadem logo" />
+      Royal Diadem
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="stock-search.html">Stock Search</a>
+      <a href="shipment-records.html">Shipment Records</a>
+      <a href="branch-reports.html" class="active" aria-current="page">Branch Reports</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="login.html" class="pricing">Log in</a>
+      <a href="login.html" class="btn-dark">Open Dashboard</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="stock-search.html">Stock Search</a>
+      <a href="shipment-records.html">Shipment Records</a>
+      <a href="branch-reports.html" class="active" aria-current="page">Branch Reports</a>
+      <div class="mm-actions">
+        <a href="login.html" class="mm-login">Log in</a>
+        <a href="signup.html" class="mm-signup">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero wrap">
+      <span class="eyebrow">Branch Reports</span>
+      <h1>See each branch clearly</h1>
+      <p class="lead">Switch between branches and review the stock and records for each one, with the branch name always shown.</p>
+      <div class="hero-actions">
+        <a href="login.html" class="btn-dark">Open Dashboard</a>
+        <a href="#" class="btn-outline">Contact Us</a>
+      </div>
+
+      <!-- Showcase: the box below is a built-in sample screen. Replace it with a real screenshot of the app any time. -->
+      <div class="showcase">
+        <div class="showcase-box">
+          <div class="mock">
+            <div class="m-head"><span class="branch-chip"><svg viewBox="0 0 24 24"><path d="M12 21s6-5.6 6-10.5a6 6 0 1 0-12 0C6 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Sabo Branch</span><span class="tag">Up to date</span></div>
+            <div class="stat-row">
+              <div class="stat"><strong>148</strong><span>Products in stock</span></div>
+              <div class="stat"><strong>12</strong><span>Running low</span></div>
+              <div class="stat"><strong>9</strong><span>Out of stock</span></div>
+            </div>
+            <div class="m-sub">Recent shipments</div>
+            <ul class="m-results">
+              <li><div><b>Tylonor TABLET</b><small>To Ibadan Branch</small></div><span class="tag">Delivered</span></li>
+              <li><div><b>Tylodox</b><small>To Abeokuta Branch</small></div><span class="tag blue">In transit</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHAT YOU GET ================= -->
+    <section class="section wrap">
+      <h2>One branch at a time</h2>
+      <p class="section-sub">Always know which branch you are looking at and what is on its shelves.</p>
+      <div class="points">
+        <div class="point">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 21s6-5.6 6-10.5a6 6 0 1 0-12 0C6 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></span>
+          <h3>Branch name always shown</h3>
+          <p>The branch being viewed is displayed at the top of the page so nothing gets mixed up.</p>
+        </div>
+        <div class="point">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>
+          <h3>Stock at a glance</h3>
+          <p>See what is in stock, what is running low and what has run out.</p>
+        </div>
+        <div class="point">
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg></span>
+          <h3>Shipments in and out</h3>
+          <p>Review what each branch has sent and received.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="section center wrap">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <h3>Pick a branch</h3>
+          <p>Choose the branch you want to review.</p>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <h3>Review its stock</h3>
+          <p>See its available drugs, low stock items and out of stock items.</p>
+        </div>
+        <div class="step">
+          <span class="num">3</span>
+          <h3>Check its shipments</h3>
+          <p>Open the records for drugs sent from and received by that branch.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MORE FEATURES ================= -->
+    <section class="section wrap">
+      <h2>More from Royal Diadem</h2>
+      <div class="related">
+        <a class="rel-card blue" href="stock-search.html">
+          <h3>Stock Search</h3>
+          <p>Find any drug by name and see its price and quantity in stock.</p>
+          <span class="more">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="rel-card peach" href="shipment-records.html">
+          <h3>Shipment Records</h3>
+          <p>Keep full details of every shipment and who received it.</p>
+          <span class="more">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    <section class="wrap">
+      <div class="cta">
+        <h2>Get a clear view of every branch</h2>
+        <p>Open the dashboard and review your branches.</p>
+        <a href="login.html" class="btn-light">Open Dashboard</a>
+      </div>
+    </section>
+    <div class="page-end"></div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Royal Diadem logo" />
+        Royal Diadem
+      </a>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Branches</a>
+        </div>
+        <div class="footer-col">
+          <h4>Features</h4>
+          <a href="stock-search.html">Stock Search</a>
+          <a href="shipment-records.html">Shipment Records</a>
+          <a href="branch-reports.html">Branch Reports</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="tagline">Animal drug stock and shipment records.</p>
+      <p class="copyright">&copy; 2026 Royal Diadem Animal Consult. All rights reserved</p>
+    </div>
+  </footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

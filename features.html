@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Features | Royal Diadem</title>
+<meta name="description" content="Search drug stock, record every shipment and review each branch with Royal Diadem." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="features.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Royal Diadem logo" />
+      Royal Diadem
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="stock-search.html">Stock Search</a>
+      <a href="shipment-records.html">Shipment Records</a>
+      <a href="branch-reports.html">Branch Reports</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="login.html" class="pricing">Log in</a>
+      <a href="login.html" class="btn-dark">Open Dashboard</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="stock-search.html">Stock Search</a>
+      <a href="shipment-records.html">Shipment Records</a>
+      <a href="branch-reports.html">Branch Reports</a>
+      <div class="mm-actions">
+        <a href="login.html" class="mm-login">Log in</a>
+        <a href="signup.html" class="mm-signup">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero wrap">
+      <span class="eyebrow">Features</span>
+      <h1>Everything you need to manage animal drug stock</h1>
+      <p class="lead">Search what is in stock, keep a record of every shipment and review each branch, all in one place.</p>
+      <div class="hero-actions">
+        <a href="login.html" class="btn-dark">Open Dashboard</a>
+        <a href="#" class="btn-outline">Contact Us</a>
+      </div>
+      <div class="feature-cards">
+        <a class="rel-card blue" href="stock-search.html">
+          <h3>Stock Search</h3>
+          <p>Find any drug by name and see its price and quantity in stock.</p>
+          <div class="fc-visual"><img src="images/stock-search.webp" alt="Pharmacist scanning drug packs at the counter" loading="lazy" /></div>
+          <span class="more">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="rel-card peach" href="shipment-records.html">
+          <h3>Shipment Records</h3>
+          <p>Keep full details of every shipment and who received it.</p>
+          <div class="fc-visual"><img src="images/shipment-records.webp" alt="Staff member checking a shipment on a tablet" loading="lazy" /></div>
+          <span class="more">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="rel-card lilac" href="branch-reports.html">
+          <h3>Branch Reports</h3>
+          <p>See stock and records for each branch, one branch at a time.</p>
+          <div class="fc-visual"><img src="images/branch-reports.webp" alt="Store manager reviewing stock on a tablet" loading="lazy" /></div>
+          <span class="more">Learn more <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="cta">
+        <h2>Ready to take control of your stock?</h2>
+        <p>Open the dashboard and see what is on your shelves today.</p>
+        <a href="login.html" class="btn-light">Open Dashboard</a>
+      </div>
+    </section>
+    <div class="page-end"></div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Royal Diadem logo" />
+        Royal Diadem
+      </a>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Branches</a>
+        </div>
+        <div class="footer-col">
+          <h4>Features</h4>
+          <a href="stock-search.html">Stock Search</a>
+          <a href="shipment-records.html">Shipment Records</a>
+          <a href="branch-reports.html">Branch Reports</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="tagline">Animal drug stock and shipment records.</p>
+      <p class="copyright">&copy; 2026 Royal Diadem Animal Consult. All rights reserved</p>
+    </div>
+  </footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

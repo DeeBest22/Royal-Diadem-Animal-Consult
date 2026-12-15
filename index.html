@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Royal Diadem Animal Consult | Animal Drug Stock and Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Royal Diadem logo" />
+      Royal Diadem
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="stock-search.html">Stock Search</a>
+      <a href="shipment-records.html">Shipment Records</a>
+      <a href="branch-reports.html">Branch Reports</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="login.html" class="pricing">Log in</a>
+      <a href="login.html" class="btn-dark">Open Dashboard</a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="stock-search.html">Stock Search</a>
+      <a href="shipment-records.html">Shipment Records</a>
+      <a href="branch-reports.html">Branch Reports</a>
+      <div class="mm-actions">
+        <a href="login.html" class="mm-login">Log in</a>
+        <a href="signup.html" class="mm-signup">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <h1>Animal Drug<br />Stock &amp; Records<br />Management</h1>
+    <p>Know what is in stock, what was shipped and who received it</p>
+
+    <div class="hero-actions">
+      <a href="login.html" class="btn-dark">Open Dashboard</a>
+      <button class="btn-outline">Search Products</button>
+    </div>
+
+    <div class="gallery">
+      <!-- Left image -->
+      <div class="card card-left">
+        <img src="images/left.webp" alt="Team member checking drug stock on a shelf" />
+      </div>
+
+      <!-- Main image -->
+      <div class="card card-main">
+        <img src="images/main.webp" alt="Pharmacist reviewing stock on a tablet in an animal drug store" />
+        <div class="arc"></div>
+
+        <div class="chip-manager">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.6 6-10.5a6 6 0 1 0-12 0C6 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+          </span>
+          Branch Analysis
+        </div>
+
+        <div class="sparkle-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
+        </div>
+
+        <div class="agent-bar glass">
+          <span class="avatar"></span>
+          <span class="name">Sabo Branch
+            <svg class="verified" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#fff"/><path d="M4.8 8.2l2.1 2.1 4.3-4.6" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="tools">
+            <span class="pill-task">In stock</span>
+            <span class="pill-ai">58</span>
+            <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.6 6-10.5a6 6 0 1 0-12 0C6 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+          </div>
+        </div>
+
+        <div class="auto-card glass">
+          <div class="auto-top">
+            <span class="avatar"></span>
+            <span class="mini">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </span>
+            <span class="pill-secure">
+              <svg viewBox="0 0 16 16" fill="none" stroke="#1a1a1a" stroke-width="1.6"><circle cx="8" cy="8" r="6.5"/><path d="M5.3 8.2l1.8 1.8 3.6-3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Logged
+            </span>
+          </div>
+          <div class="auto-body">
+            <div class="row"><span>Tylonor TABLET</span><span>6:12 PM</span></div>
+            <div class="task">Shipped 20 P(cs) to Ibadan Branch</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right image -->
+      <div class="card card-right">
+        <img src="images/right.webp" alt="Staff member carrying a box of drugs for shipment" />
+        <div class="arc"></div>
+      </div>
+    </div>
+
+    <div class="dots">
+      <span class="active"></span>
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features">
+    <div class="eyebrow">Inventory Management</div>
+    <h2>Know every drug in stock and where it went</h2>
+
+    <div class="features-grid">
+      <div class="features-left">
+        <ul class="acc">
+          <li class="acc-item">
+            <div class="acc-title">Search any product</div>
+            <div class="acc-body">Type a few letters and see every matching drug with its price and the quantity still in stock.</div>
+            <span class="acc-progress"></span>
+          </li>
+          <li class="acc-item active">
+            <div class="acc-title">Track stock levels</div>
+            <div class="acc-body">See how many units of each drug are left at your branch and which ones are out of stock.</div>
+            <span class="acc-progress"></span>
+          </li>
+          <li class="acc-item">
+            <div class="acc-title">Record every shipment</div>
+            <div class="acc-body">Keep full details of every drug shipped, who received it and when it left.</div>
+            <span class="acc-progress"></span>
+          </li>
+        </ul>
+
+        <a href="signup.html" class="btn-dark">Get Started Today</a>
+      </div>
+
+      <div class="features-right">
+        <div class="feature-media">
+          <img src="images/feature.webp" alt="Scanning a drug package with a barcode scanner" loading="lazy" />
+          <div class="agent-chip">
+            <span class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
+            </span>
+            <span class="ic blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#5b7bd5" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>
+            </span>
+            <span class="label">Search drugs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUDIENCES ================= -->
+  <section class="audiences">
+    <h2>Built for animal health teams</h2>
+    <p class="sub">We support every team that stocks and sells animal drugs. Tell us what you manage so we can set up the right records.</p>
+
+    <div class="aud-grid">
+      <article class="aud-card blue">
+        <h3>Veterinary Clinics</h3>
+        <p>Do you need to know which drugs are still in stock before you treat an animal?</p>
+        <div class="aud-visual">
+          <img src="images/veterinary-clinics.webp" alt="Veterinarian examining a dog" loading="lazy" />
+        </div>
+        <button class="btn-learn">Learn More</button>
+      </article>
+
+      <article class="aud-card peach">
+        <h3>Animal Drug Stores</h3>
+        <p>Are you looking for a clear record of every drug you hold, sell and restock?</p>
+        <div class="aud-visual">
+          <img src="images/drug-stores.webp" alt="Store attendant arranging animal drugs on a shelf" loading="lazy" />
+        </div>
+        <button class="btn-learn dark">Learn More</button>
+      </article>
+
+      <article class="aud-card lilac">
+        <h3>Distributors</h3>
+        <p>Track which branch or customer every shipment went to and when it was sent.</p>
+        <div class="aud-visual">
+          <img src="images/distributors.webp" alt="Warehouse worker checking boxes on a tablet" loading="lazy" />
+        </div>
+        <button class="btn-learn">Learn More</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= WHY CHOOSE ================= -->
+  <section class="why">
+    <h2>Why choose Royal Diadem?</h2>
+    <p class="sub">You’ll love how clear and simple it is to track every drug, branch and shipment.</p>
+
+    <div class="why-grid">
+      <article class="why-card">
+        <h3>Live stock counts</h3>
+        <p>See exactly how many units of each drug are left, updated as you sell and ship.</p>
+        <div class="why-visual"><img src="images/why-1.webp" alt="Vet worker holding a clipboard beside a stock gauge and drug bottles" loading="lazy" /></div>
+      </article>
+
+      <article class="why-card">
+        <h3>Instant product search</h3>
+        <p>Type a few letters and get matching drugs with their price and quantity in stock.</p>
+        <div class="why-visual"><img src="images/why-2.webp" alt="Tablet showing a product search with prices and stock levels" loading="lazy" /></div>
+      </article>
+
+      <article class="why-card">
+        <h3>Shipment records</h3>
+        <p>Every shipment is logged with the drug, quantity, date and who it was sent to.</p>
+        <div class="why-visual"><img src="images/why-3.webp" alt="Phone showing a list of drugs and a shipment on its way" loading="lazy" /></div>
+      </article>
+
+      <article class="why-card">
+        <h3>Branch by branch</h3>
+        <p>Switch between branches and see the stock and records for each one, with the branch name always shown.</p>
+        <div class="why-visual"><img src="images/why-4.webp" alt="Vet checking stock on a tablet beside branch, drug, shipment and location icons" loading="lazy" /></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-pill" viewBox="0 0 24 24"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16V8z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9.2A2 2 0 0 0 6.8 21h10.4a2 2 0 0 0 1.8-2.8L14 9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6.5h11v9.5H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.6 6-10.5a6 6 0 1 0-12 0C6 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></symbol>
+  </svg>
+
+  <section class="how">
+    <h2>How Royal Diadem works</h2>
+    <p class="sub">Search your stock, record every shipment and keep a full history for each branch.</p>
+
+    <div class="stack">
+      <!-- Card 1 -->
+      <div class="stack-item" style="--i:0">
+        <div class="stack-card">
+          <div class="stack-text">
+            <h3>Search your stock</h3>
+            <p>Type a few letters and see matching drugs with their price and the quantity still in stock.</p>
+            <div class="stack-extra tiles">
+              <div class="tile">
+                <span class="chip"><svg class="ico"><use href="#i-pill"/></svg></span>
+                <b>Tylonor TABLET</b>
+                <span>58 P(cs) in stock</span>
+              </div>
+              <div class="tile">
+                <span class="chip"><svg class="ico"><use href="#i-box"/></svg></span>
+                <b>Center Gentatylo</b>
+                <span>24 kg in stock</span>
+              </div>
+              <div class="tile">
+                <span class="chip"><svg class="ico"><use href="#i-flask"/></svg></span>
+                <b>Tylodox</b>
+                <span>3 P(cs) in stock</span>
+              </div>
+            </div>
+          </div>
+          <div class="stack-media"><img src="images/step-1.webp" alt="Staff member searching stock on a tablet" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="stack-gap"></div>
+
+      <!-- Card 2 -->
+      <div class="stack-item" style="--i:1">
+        <div class="stack-card">
+          <div class="stack-text">
+            <h3>Ship and record</h3>
+            <p>Send drugs to another branch or customer and every detail is saved, with stock updated automatically.</p>
+            <div class="stack-extra">
+              <div class="modal">
+                <div class="modal-head">
+                  <span class="chip"><svg class="ico"><use href="#i-truck"/></svg></span>
+                  <b>Shipment logged</b>
+                  <span class="pill">Sent</span>
+                </div>
+                <p class="txt">20 P(cs) of Tylonor TABLET sent to Ibadan Branch. Stock at Sabo updated.</p>
+                <div class="modal-foot">
+                  <svg class="ico"><use href="#i-pin"/></svg>
+                  Ibadan Branch
+                  <em>Just now</em>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="stack-media"><img src="images/step-2.webp" alt="Staff member packing drugs into a box for shipping" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="stack-gap"></div>
+
+      <!-- Card 3 -->
+      <div class="stack-item" style="--i:2">
+        <div class="stack-card">
+          <div class="stack-text">
+            <h3>Keep a full history</h3>
+            <p>Every drug, shipment and receiver is saved, so you can review the full record for any branch.</p>
+            <div class="stack-extra">
+              <div class="modal">
+                <div class="modal-head">
+                  <span class="chip"><svg class="ico"><use href="#i-layers"/></svg></span>
+                  <b>Branch activity</b>
+                  <span class="pill green">Up to date</span>
+                </div>
+                <ul class="tasklist">
+                  <li><svg class="ico"><use href="#i-check"/></svg><span>Tylonor TABLET shipped</span><em>Ibadan</em></li>
+                  <li><svg class="ico"><use href="#i-check"/></svg><span>Tylodox restocked</span><em>Sabo</em></li>
+                  <li><svg class="ico"><use href="#i-check"/></svg><span>Adaferon 100mls received</span><em>Sabo</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="stack-media"><img src="images/step-3.webp" alt="Pharmacist reviewing stock records on a tablet" loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('.stack-item'));
+      if (!items.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var ticking = false;
+
+      function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+      function update() {
+        ticking = false;
+        var progress = items.map(function (el, i) {
+          if (i === 0) return 0;
+          var stickyTop = parseFloat(getComputedStyle(el).top) || 0;
+          var h = el.offsetHeight;
+          var top = el.getBoundingClientRect().top;
+          // 0 while the card is a full card-height below its resting spot, 1 once it has landed
+          return clamp(1 - (top - stickyTop) / h);
+        });
+        items.forEach(function (el, i) {
+          var depth = 0;
+          for (var j = i + 1; j < items.length; j++) depth += progress[j];
+          var scale = 1 - depth * 0.045;
+          el.style.transform = 'scale(' + scale.toFixed(4) + ')';
+          el.firstElementChild.style.setProperty('--shade', (depth * 0.05).toFixed(3));
+        });
+      }
+      function onScroll() {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    })();
+  </script>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Royal Diadem logo" />
+        Royal Diadem
+      </a>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Branches</a>
+        </div>
+        <div class="footer-col">
+          <h4>Features</h4>
+          <a href="stock-search.html">Stock Search</a>
+          <a href="shipment-records.html">Shipment Records</a>
+          <a href="branch-reports.html">Branch Reports</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="tagline">Animal drug stock and shipment records.</p>
+      <p class="copyright">&copy; 2026 Royal Diadem Animal Consult. All rights reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var items = document.querySelectorAll('.acc-item');
+      var current = 1, timer;
+      function activate(i) {
+        items.forEach(function (el, n) { el.classList.toggle('active', n === i); });
+        current = i;
+        clearTimeout(timer);
+        timer = setTimeout(function () { activate((current + 1) % items.length); }, 5000);
+      }
+      items.forEach(function (el, n) {
+        el.addEventListener('click', function () { activate(n); });
+      });
+      activate(1);
+    })();
+  </script>
+
+<script src="nav.js"></script>
+</body>
+</html>

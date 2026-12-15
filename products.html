@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Products | Royal Diadem Animal Consult</title>
+<meta name="description" content="Search every animal drug, see its price and how many units are left at each branch." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .catalog { max-width: 1240px; margin: 0 auto; padding: 20px 20px 120px; }
+
+  /* toolbar */
+  .toolbar {
+    display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
+    padding: 14px; background: #f5f6f4; border-radius: 22px;
+  }
+  .search {
+    position: relative; display: flex; align-items: center;
+  }
+  .search svg { position: absolute; left: 20px; width: 18px; height: 18px; color: #7a7a7a; pointer-events: none; }
+  .search input {
+    width: 100%; height: 54px; border: 1px solid transparent; border-radius: 999px; background: #fff;
+    padding: 0 20px 0 50px; font-size: 15px; color: var(--ink); transition: border-color .2s;
+  }
+  .search input:focus { outline: none; border-color: var(--ink); }
+  .branch-switch { display: flex; background: #fff; border-radius: 999px; padding: 5px; gap: 2px; }
+  .branch-switch button {
+    height: 44px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #6a6a6a; transition: background .2s, color .2s;
+  }
+  .branch-switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .sort {
+    height: 54px; border: none; border-radius: 999px; background: #fff; padding: 0 20px; font-size: 14px; font-weight: 500; color: var(--ink);
+  }
+
+  .filters { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .chip-filter {
+    height: 40px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #dcdcdc; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); background: #fff; transition: all .2s;
+  }
+  .chip-filter:hover { border-color: var(--ink); }
+  .chip-filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .filters .sep { width: 1px; height: 24px; background: #dcdcdc; margin: 0 6px; }
+
+  .result-meta { margin: 30px 4px 18px; display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .result-meta b { color: var(--ink); font-weight: 600; }
+
+  /* grid */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .p-card {
+    text-align: left; background: #fff; border: 1px solid #e9edf0; border-radius: 22px; padding: 26px;
+    box-shadow: 0 2px 10px rgba(12, 42, 67, .05); display: flex; flex-direction: column; min-height: 260px;
+    transition: transform .2s, box-shadow .2s; width: 100%;
+  }
+  .p-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(12, 42, 67, .1); }
+  .p-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .p-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: #f3f6f8; color: var(--navy); flex-shrink: 0; }
+  .p-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .p-card.c-tablets .p-icon { background: #eef6fe; }
+  .p-card.c-injectables .p-icon { background: #f5effd; }
+  .p-card.c-liquids .p-icon { background: #fef3e6; }
+  .p-card.c-powders .p-icon { background: #e8f6ee; }
+  .status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .status.in { background: var(--green-bg); color: var(--green); }
+  .status.low { background: var(--amber-bg); color: var(--amber); }
+  .status.out { background: var(--red-bg); color: var(--red); }
+  .p-card h3 { margin-top: 22px; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+  .p-cat { margin-top: 6px; font-size: 13px; color: #8b969d; }
+  .p-bottom { margin-top: auto; padding-top: 24px; display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #f0f2f4; }
+  .p-stock b { display: block; font-size: 26px; font-weight: 500; letter-spacing: -0.02em; color: var(--navy); line-height: 1; }
+  .p-stock span { font-size: 12px; color: #8b969d; display: block; margin-top: 6px; }
+  .p-price { text-align: right; font-size: 15px; font-weight: 600; }
+  .p-price small { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; color: #8b969d; }
+  .p-card.is-out h3, .p-card.is-out .p-stock b { color: #9aa3a9; }
+
+  .empty { grid-column: 1 / -1; text-align: center; padding: 80px 20px; background: #f5f6f4; border-radius: 22px; }
+  .empty h3 { font-size: 22px; font-weight: 500; }
+  .empty p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .empty button { margin-top: 22px; padding: 14px 28px; font-size: 14px; }
+
+  .note { margin-top: 28px; font-size: 13px; color: #8a8a8a; text-align: center; }
+
+  /* dialog */
+  dialog {
+    border: none; border-radius: 28px; padding: 0; width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
+    margin: auto; box-shadow: 0 30px 80px rgba(12, 42, 67, .3); color: var(--ink); font-family: inherit;
+  }
+  dialog::backdrop { background: rgba(13, 13, 13, .5); backdrop-filter: blur(3px); }
+  .dlg { padding: 32px; }
+  .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .dlg-head h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+  .dlg-head p { margin-top: 6px; font-size: 14px; color: #8b969d; }
+  .close { width: 40px; height: 40px; border-radius: 50%; background: #f3f3f3; display: grid; place-items: center; flex-shrink: 0; }
+  .close:hover { background: #e8e8e8; }
+  .close svg { width: 16px; height: 16px; }
+  .dlg h4 { margin: 28px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #8a8a8a; }
+  .rows { list-style: none; }
+  .rows li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #f0f2f4; font-size: 15px; }
+  .rows li:first-child { border-top: none; }
+  .rows li .name { font-weight: 500; }
+  .rows li .qty { margin-left: auto; font-weight: 600; }
+  .rows li em { font-style: normal; font-size: 12.5px; color: #8b969d; margin-left: auto; }
+  .dlg-actions { margin-top: 28px; display: flex; gap: 12px; }
+  .dlg-actions a, .dlg-actions button { flex: 1; font-size: 14px; padding: 16px 20px; }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 800px) {
+    .toolbar { grid-template-columns: 1fr; }
+    .branch-switch { justify-self: stretch; }
+    .branch-switch button { flex: 1; }
+    .sort { width: 100%; }
+  }
+  @media (max-width: 600px) {
+    .catalog { padding: 10px 16px 80px; }
+    .grid { grid-template-columns: 1fr; }
+    .filters .sep { display: none; }
+    .dlg { padding: 24px 20px; }
+    .dlg-head h2 { font-size: 24px; }
+    .result-meta { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo"><img src="logo.png" alt="Royal Diadem logo" />Royal Diadem</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="current" aria-current="page">Products</a>
+      <a href="features.html">Features</a>
+      <a href="#">Support</a>
+    </nav>
+    <div class="header-right">
+      <a href="#" class="pricing">Log in</a>
+      <a href="#" class="btn-dark">Open Dashboard</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="eyebrow">Product Catalog</div>
+    <h1>Every drug, its price and what is left</h1>
+    <p>Type a few letters to find a product, then switch branch to see the stock held there.</p>
+  </section>
+
+  <main class="catalog">
+    <div class="toolbar" role="search">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input id="q" type="search" placeholder="Search drugs, e.g. Tylonor" autocomplete="off" aria-label="Search products" />
+      </label>
+      <div class="branch-switch" id="branches" role="group" aria-label="Branch">
+        <button type="button" data-branch="Sabo" aria-pressed="true">Sabo Branch</button>
+        <button type="button" data-branch="Ibadan" aria-pressed="false">Ibadan Branch</button>
+      </div>
+      <select class="sort" id="sort" aria-label="Sort products">
+        <option value="name">Sort: Name A to Z</option>
+        <option value="stock-desc">Sort: Most in stock</option>
+        <option value="stock-asc">Sort: Least in stock</option>
+        <option value="price-asc">Sort: Price low to high</option>
+      </select>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip-filter" data-cat="all" aria-pressed="true">All</button>
+      <button class="chip-filter" data-cat="Tablets" aria-pressed="false">Tablets</button>
+      <button class="chip-filter" data-cat="Injectables" aria-pressed="false">Injectables</button>
+      <button class="chip-filter" data-cat="Liquids" aria-pressed="false">Liquids</button>
+      <button class="chip-filter" data-cat="Powders" aria-pressed="false">Powders</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="chip-filter" id="onlyIn" aria-pressed="false">In stock only</button>
+    </div>
+
+    <div class="result-meta" aria-live="polite">
+      <span id="count"></span>
+      <span id="branchLabel"></span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="note">Product names, prices and quantities shown here are sample data. Connect your own records to see live stock.</p>
+  </main>
+
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <div class="dlg">
+      <div class="dlg-head">
+        <div>
+          <h2 id="dlgTitle"></h2>
+          <p id="dlgSub"></p>
+        </div>
+        <button class="close" id="dlgClose" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <h4>Stock by branch</h4>
+      <ul class="rows" id="dlgStock"></ul>
+      <h4>Recent activity</h4>
+      <ul class="rows" id="dlgHist"></ul>
+      <div class="dlg-actions">
+        <a href="#" class="btn-dark">Record a shipment</a>
+        <button class="btn-outline" id="dlgDone" type="button">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <section style="height:60px" aria-hidden="true"></section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a href="index.html" class="logo"><img src="logo.png" alt="Royal Diadem logo" />Royal Diadem</a>
+      <div class="footer-cols">
+        <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Contact Us</a><a href="#">Branches</a></div>
+        <div class="footer-col"><h4>Features</h4><a href="products.html">Stock Search</a><a href="features.html#shipments">Shipment Records</a><a href="features.html#branches">Branch Reports</a></div>
+        <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="tagline">Animal drug stock and shipment records.</p>
+      <p class="copyright">&copy; 2026 Royal Diadem Animal Consult. All rights reserved</p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var ICONS = {
+    Tablets: '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/>',
+    Injectables: '<path d="M14 4l6 6M12 6l6 6-8 8H4v-6l8-8zM4 20l4-4M9 11l4 4"/>',
+    Liquids: '<path d="M9 3h6M10 3v6l-5 9.2A2 2 0 0 0 6.8 21h10.4a2 2 0 0 0 1.8-2.8L14 9V3"/><path d="M7.5 15h9"/>',
+    Powders: '<path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16V8z"/><path d="M3.5 8L12 12.5 20.5 8M12 12.5v8"/>'
+  };
+  var LOW = 10;
+
+  // Sample data. Replace with your real records.
+  var PRODUCTS = [
+    { id: 1,  name: 'Tylonor TABLET',        cat: 'Tablets',     unit: 'P(cs)', price: 4500,  stock: { Sabo: 58, Ibadan: 20 }, hist: [['Shipped 20 P(cs) to Ibadan Branch','Today'],['Restocked 40 P(cs)','2 days ago']] },
+    { id: 2,  name: 'Center Gentatylo',      cat: 'Powders',     unit: 'kg',    price: 18000, stock: { Sabo: 24, Ibadan: 0 },  hist: [['Sold 6 kg','Yesterday'],['Restocked 30 kg','4 days ago']] },
+    { id: 3,  name: 'Tylodox',               cat: 'Liquids',     unit: 'P(cs)', price: 7800,  stock: { Sabo: 3,  Ibadan: 12 }, hist: [['Restocked at Sabo','Today'],['Sold 5 P(cs)','3 days ago']] },
+    { id: 4,  name: 'Adaferon 100mls',       cat: 'Injectables', unit: 'btl',   price: 6200,  stock: { Sabo: 40, Ibadan: 9 },  hist: [['Received 40 btl','Today'],['Shipped 6 btl to Ibadan Branch','5 days ago']] },
+    { id: 5,  name: 'Ivermec Injection 50ml',cat: 'Injectables', unit: 'btl',   price: 5400,  stock: { Sabo: 31, Ibadan: 27 }, hist: [['Sold 4 btl','Yesterday']] },
+    { id: 6,  name: 'Oxytet 20% LA',         cat: 'Injectables', unit: 'btl',   price: 4900,  stock: { Sabo: 0,  Ibadan: 14 }, hist: [['Out of stock at Sabo','Today'],['Shipped 10 btl to Ibadan Branch','6 days ago']] },
+    { id: 7,  name: 'Albendazole Bolus',     cat: 'Tablets',     unit: 'P(cs)', price: 3200,  stock: { Sabo: 76, Ibadan: 52 }, hist: [['Restocked 100 P(cs)','Last week']] },
+    { id: 8,  name: 'Vitamin B-Complex',     cat: 'Liquids',     unit: 'btl',   price: 2800,  stock: { Sabo: 18, Ibadan: 4 },  hist: [['Sold 3 btl','Today']] },
+    { id: 9,  name: 'Amprolium Powder',      cat: 'Powders',     unit: 'kg',    price: 9600,  stock: { Sabo: 8,  Ibadan: 21 }, hist: [['Sold 2 kg','2 days ago']] },
+    { id: 10, name: 'Dewormer Suspension 1L',cat: 'Liquids',     unit: 'btl',   price: 5100,  stock: { Sabo: 45, Ibadan: 0 },  hist: [['Shipped 12 btl to a customer','Yesterday']] },
+    { id: 11, name: 'Piperazine Tablets',    cat: 'Tablets',     unit: 'P(cs)', price: 2100,  stock: { Sabo: 12, Ibadan: 33 }, hist: [['Received 30 P(cs) at Ibadan','3 days ago']] },
+    { id: 12, name: 'Multivit Water Powder', cat: 'Powders',     unit: 'kg',    price: 7400,  stock: { Sabo: 2,  Ibadan: 6 },  hist: [['Low stock alert at Sabo','Today']] }
+  ];
+
+  var state = { q: '', branch: 'Sabo', cat: 'all', onlyIn: false, sort: 'name' };
+  var $ = function (id) { return document.getElementById(id); };
+  var naira = function (n) { return '₦' + n.toLocaleString('en-NG'); };
+  function statusOf(n) { return n === 0 ? 'out' : n <= LOW ? 'low' : 'in'; }
+  var LABEL = { in: 'In stock', low: 'Low stock', out: 'Out of stock' };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
+
+  function render() {
+    var q = state.q.trim().toLowerCase();
+    var list = PRODUCTS.filter(function (p) {
+      var n = p.stock[state.branch];
+      return (!q || p.name.toLowerCase().indexOf(q) > -1 || p.cat.toLowerCase().indexOf(q) > -1)
+        && (state.cat === 'all' || p.cat === state.cat)
+        && (!state.onlyIn || n > 0);
+    });
+    list.sort(function (a, b) {
+      var sa = a.stock[state.branch], sb = b.stock[state.branch];
+      if (state.sort === 'stock-desc') return sb - sa;
+      if (state.sort === 'stock-asc') return sa - sb;
+      if (state.sort === 'price-asc') return a.price - b.price;
+      return a.name.localeCompare(b.name);
+    });
+
+    $('count').innerHTML = '<b>' + list.length + '</b> ' + (list.length === 1 ? 'product' : 'products');
+    $('branchLabel').textContent = 'Showing stock at ' + state.branch + ' Branch';
+
+    if (!list.length) {
+      $('grid').innerHTML = '<div class="empty"><h3>No products match</h3><p>Try a different spelling, or clear the filters.</p><button class="btn-dark" id="reset" type="button">Clear filters</button></div>';
+      $('reset').onclick = reset;
+      return;
+    }
+    $('grid').innerHTML = list.map(function (p) {
+      var n = p.stock[state.branch], s = statusOf(n);
+      return '<button type="button" class="p-card c-' + p.cat.toLowerCase() + (n === 0 ? ' is-out' : '') + '" data-id="' + p.id + '">' +
+        '<div class="p-top"><span class="p-icon"><svg viewBox="0 0 24 24">' + ICONS[p.cat] + '</svg></span>' +
+        '<span class="status ' + s + '">' + LABEL[s] + '</span></div>' +
+        '<h3>' + esc(p.name) + '</h3><div class="p-cat">' + p.cat + '</div>' +
+        '<div class="p-bottom"><div class="p-stock"><b>' + n + '</b><span>' + esc(p.unit) + ' at ' + state.branch + '</span></div>' +
+        '<div class="p-price">' + naira(p.price) + '<small>per ' + esc(p.unit) + '</small></div></div></button>';
+    }).join('');
+  }
+
+  function reset() {
+    state.q = ''; state.cat = 'all'; state.onlyIn = false;
+    $('q').value = '';
+    syncFilters(); render();
+  }
+  function syncFilters() {
+    document.querySelectorAll('[data-cat]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === state.cat); });
+    $('onlyIn').setAttribute('aria-pressed', state.onlyIn);
+  }
+
+  $('q').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+  $('sort').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
+  $('branches').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    state.branch = b.dataset.branch;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    render();
+  });
+  $('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.id === 'onlyIn') state.onlyIn = !state.onlyIn; else state.cat = b.dataset.cat;
+    syncFilters(); render();
+  });
+
+  // detail dialog
+  var dlg = $('dlg');
+  $('grid').addEventListener('click', function (e) {
+    var c = e.target.closest('.p-card'); if (!c) return;
+    var p = PRODUCTS.filter(function (x) { return x.id == c.dataset.id; })[0];
+    $('dlgTitle').textContent = p.name;
+    $('dlgSub').textContent = p.cat + ' · ' + naira(p.price) + ' per ' + p.unit;
+    $('dlgStock').innerHTML = Object.keys(p.stock).map(function (b) {
+      var n = p.stock[b], s = statusOf(n);
+      return '<li><span class="name">' + b + ' Branch</span><span class="qty">' + n + ' ' + esc(p.unit) + '</span><span class="status ' + s + '">' + LABEL[s] + '</span></li>';
+    }).join('');
+    $('dlgHist').innerHTML = p.hist.map(function (h) { return '<li><span>' + esc(h[0]) + '</span><em>' + esc(h[1]) + '</em></li>'; }).join('');
+    dlg.showModal();
+  });
+  $('dlgClose').onclick = $('dlgDone').onclick = function () { dlg.close(); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  // support deep link: products.html?q=tylonor
+  var qs = new URLSearchParams(location.search).get('q');
+  if (qs) { state.q = qs; $('q').value = qs; }
+  render();
+})();
+</script>
+</body>
+</html>
